@@ -1,0 +1,41 @@
+﻿using CarRegistry.Application.Interfaces;
+using CarRegistry.Domain.Objects;
+using CarRegistry.Infrastructure.Persistance;
+using Microsoft.EntityFrameworkCore;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace CarRegistry.Infrastructure.Repositories
+{
+    public class MarkRepository : IMarkRepository
+    {
+        protected readonly AppDbContext _context;
+
+        public MarkRepository(AppDbContext context)
+        {
+            _context = context;
+        }
+
+        public async Task<Mark> AddAsync(Mark mark)
+        {
+            await _context.Marks.AddAsync(mark);
+            await _context.SaveChangesAsync();
+            return mark;
+        }
+
+        public async Task UpdateMarkAsync(Mark mark)
+        {
+            _context.Entry(mark).State = EntityState.Modified;
+            await _context.SaveChangesAsync();
+        }
+
+        public async Task<Mark?> FindByNameAsync(string name)
+        {
+            return await _context.Marks
+                .FirstOrDefaultAsync(c => c.Name.ToLower() == name.ToLower());
+        }
+    }
+}
