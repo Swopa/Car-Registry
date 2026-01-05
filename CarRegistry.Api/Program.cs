@@ -1,3 +1,4 @@
+using CarRegistry.Api.Middleware;
 using CarRegistry.Application.Behaviors;
 using CarRegistry.Application.Interfaces;
 using CarRegistry.Infrastructure.Persistance;
@@ -26,7 +27,6 @@ builder.Services.AddScoped<IColorRepository, ColorRepository>();
 builder.Services.AddScoped<IDrivingWheelSideRepository, DrivingWheelSideRepository>();
 builder.Services.AddScoped<IFuelTypeRepository, FuelTypeRepository>();
 builder.Services.AddScoped<IPersonRepository, PersonRepository>();
-builder.Services.AddScoped<ITechnicalRepository, TechnicalRepository>();
 builder.Services.AddScoped<IModelRepository, ModelRepository>();
 builder.Services.AddScoped<IMarkRepository, MarkRepository>();
 
@@ -40,6 +40,9 @@ builder.Services.AddAutoMapper(typeof(CarRegistry.Application.Mapping.MappingPro
 builder.Services.AddMediatR(typeof(CarRegistry.Application.AssemblyReference).Assembly);
 
 var app = builder.Build();
+
+
+app.UseMiddleware<ExceptionHandlingMiddleware>();
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())

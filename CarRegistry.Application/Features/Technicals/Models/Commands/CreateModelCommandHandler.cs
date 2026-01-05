@@ -8,7 +8,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace CarRegistry.Application.Features.Technicals.Models
+namespace CarRegistry.Application.Features.Technicals.Models.Commands
 {
     public class CreateModelCommandHandler : IRequestHandler<CreateModelCommand>
     {

@@ -37,5 +37,15 @@ namespace CarRegistry.Infrastructure.Repositories
             return await _context.Models
                 .FirstOrDefaultAsync(c => c.Name.ToLower() == name.ToLower());
         }
+
+        public async Task<bool> IsUnique(string model, string mark) 
+        {
+            return await _context.Models.AnyAsync(m => m.Mark.Name.ToLower() == mark.ToLower() && m.Name.ToLower() == model.ToLower());
+        }
+
+        public async Task<Model> GetByIdAsync(int id)
+        {
+            return await _context.Models.FindAsync(id);
+        }
     }
 }

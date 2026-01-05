@@ -12,5 +12,6 @@ namespace CarRegistry.Application.Interfaces
         Task<Mark> AddAsync(Mark mark);
         Task UpdateMarkAsync(Mark mark);
         Task<Mark?> FindByNameAsync(string name);
+        Task<Mark> GetByIdAsync(int id);
     }
 }

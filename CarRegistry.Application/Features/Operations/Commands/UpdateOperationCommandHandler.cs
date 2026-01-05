@@ -11,7 +11,6 @@ namespace CarRegistry.Application.Features.Operations.Commands
         private readonly IColorRepository _colorRepository;
         private readonly ICarTypeRepository _carTypeRepository;
         private readonly IPersonRepository _personRepository;
-        private readonly ITechnicalRepository _technicalRepository;
         private readonly IFuelTypeRepository _fuelTypeRepository;
         private readonly IDrivingWheelSideRepository _drivingWheelSideRepository;
         private readonly IMarkRepository _markRepository;
@@ -21,7 +20,6 @@ namespace CarRegistry.Application.Features.Operations.Commands
             IColorRepository colorRepository, 
             ICarTypeRepository carTypeRepository,
             IPersonRepository personRepository,
-            ITechnicalRepository technicalRepository,
             IFuelTypeRepository fuelTypeRepository,
             IDrivingWheelSideRepository drivingWheelSideRepository,
             IMarkRepository markRepository,
@@ -31,7 +29,6 @@ namespace CarRegistry.Application.Features.Operations.Commands
             _personRepository = personRepository;
             _colorRepository = colorRepository;
             _operationRepository = operationRepository;
-            _technicalRepository = technicalRepository;
             _fuelTypeRepository = fuelTypeRepository;
             _drivingWheelSideRepository = drivingWheelSideRepository;
             _markRepository = markRepository;

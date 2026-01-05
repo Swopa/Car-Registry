@@ -21,6 +21,7 @@ namespace CarRegistry.Application.Validators.Operations
                 .WithMessage("This person already has this type of document for this VIN code.");
 
             RuleFor(x => x.VinCode)
+                .NotEmpty().WithMessage("Valid Vincode Should be proided")
                 .Length(17).WithMessage("Vin code should be 17 characters long");
 
             RuleFor(x => x.OperationTypeId);
@@ -57,6 +58,12 @@ namespace CarRegistry.Application.Validators.Operations
                 .NotEmpty().WithMessage("Car type should be provided");
 
             RuleFor(x => x.FuelTypeName)
+                .NotEmpty().WithMessage("Fuel type should be provided");
+
+            RuleFor(x => x.Mark)
+                .NotEmpty().WithMessage("Fuel type should be provided");
+
+            RuleFor(x => x.Model)
                 .NotEmpty().WithMessage("Fuel type should be provided");
 
             RuleFor(x => x.SteeringWheelSideName);

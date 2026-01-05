@@ -62,11 +62,15 @@ namespace CarRegistry.Infrastructure.Repositories
             }
             if (creationDate.HasValue)
             {
-                DateTime startOfDay = creationDate.Value.ToDateTime(TimeOnly.MinValue);
-                DateTime utcStartOfDay = DateTime.SpecifyKind(startOfDay, DateTimeKind.Utc);
-                DateTime utcStartOfNextDay = utcStartOfDay.AddDays(1);
+                // 1. Create the 'Unspecified' DateTime
+                DateTime startOfDayUnspecified = creationDate.Value.ToDateTime(TimeOnly.MinValue);
 
-                query = query.Where(o => o.CreationYear.Date >= utcStartOfDay && o.CreationYear < utcStartOfNextDay);
+                // 2. **CRITICAL FIX:** Convert to UTC
+                DateTime startOfDayUtc = startOfDayUnspecified.ToUniversalTime();
+                DateTime startOfNextDayUtc = startOfDayUtc.AddDays(1);
+
+                // 3. Use the UTC variables in the query
+                query = query.Where(o => o.CreationYear >= startOfDayUtc && o.CreationYear < startOfNextDayUtc);
             }
             if (releaseYear.HasValue) 
             {
@@ -119,7 +123,7 @@ namespace CarRegistry.Infrastructure.Repositories
             }
             
 
-            return query.ToList();
+            return await query.ToListAsync();
         }
 
         public async Task<Operation> GetByIdAsync(int id) 

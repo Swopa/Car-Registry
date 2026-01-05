@@ -12,7 +12,6 @@ namespace CarRegistry.Infrastructure.Persistance
         }
 
         public DbSet<Person> People { get; set; }
-        public DbSet<Technical> TechnicalInfo { get; set; }
         public DbSet<CarType> CarTypes { get; set; }
         public DbSet<Color> Colors { get; set; }
         public DbSet<FuelType> FuelTypes { get; set; }
@@ -126,12 +125,6 @@ namespace CarRegistry.Infrastructure.Persistance
                 .WithMany()
                 .HasForeignKey(o => o.OperationTypeId)
                 .OnDelete(DeleteBehavior.Restrict);
-
-                //
-                entity.HasOne(o => o.Person)
-                    .WithMany()
-                    .HasForeignKey(o => o.PersonId)
-                    .OnDelete(DeleteBehavior.Restrict);
 
                 //
                 entity.HasOne(o => o.Mark)

@@ -224,9 +224,6 @@ namespace CarRegistry.Infrastructure.Migrations
                     b.Property<int>("PersonId")
                         .HasColumnType("integer");
 
-                    b.Property<int?>("PersonId1")
-                        .HasColumnType("integer");
-
                     b.Property<DateOnly>("ReleaseYear")
                         .HasColumnType("date");
 
@@ -252,8 +249,6 @@ namespace CarRegistry.Infrastructure.Migrations
                     b.HasIndex("OperationTypeId");
 
                     b.HasIndex("PersonId");
-
-                    b.HasIndex("PersonId1");
 
                     b.HasIndex("SteeringWheelSideId");
 
@@ -315,45 +310,6 @@ namespace CarRegistry.Infrastructure.Migrations
                     b.ToTable("People", (string)null);
                 });
 
-            modelBuilder.Entity("CarRegistry.Domain.Objects.Technical", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
-
-                    b.Property<int>("CarTypeId")
-                        .HasColumnType("integer");
-
-                    b.Property<int>("ColorId")
-                        .HasColumnType("integer");
-
-                    b.Property<int>("FuelTypeId")
-                        .HasColumnType("integer");
-
-                    b.Property<bool>("IsActive")
-                        .HasColumnType("boolean");
-
-                    b.Property<bool>("IsDeleted")
-                        .HasColumnType("boolean");
-
-                    b.Property<int>("SteeringWheelSideId")
-                        .HasColumnType("integer");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("CarTypeId");
-
-                    b.HasIndex("ColorId");
-
-                    b.HasIndex("FuelTypeId");
-
-                    b.HasIndex("SteeringWheelSideId");
-
-                    b.ToTable("TechnicalInfo");
-                });
-
             modelBuilder.Entity("CarRegistry.Domain.Objects.Model", b =>
                 {
                     b.HasOne("CarRegistry.Domain.Objects.Mark", "Mark")
@@ -404,14 +360,10 @@ namespace CarRegistry.Infrastructure.Migrations
                         .IsRequired();
 
                     b.HasOne("CarRegistry.Domain.Objects.Person", "Person")
-                        .WithMany()
+                        .WithMany("Operations")
                         .HasForeignKey("PersonId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
-
-                    b.HasOne("CarRegistry.Domain.Objects.Person", null)
-                        .WithMany("Operations")
-                        .HasForeignKey("PersonId1");
 
                     b.HasOne("CarRegistry.Domain.Objects.DrivingWheelSide", "SteeringWheelSide")
                         .WithMany()
@@ -432,41 +384,6 @@ namespace CarRegistry.Infrastructure.Migrations
                     b.Navigation("OperationType");
 
                     b.Navigation("Person");
-
-                    b.Navigation("SteeringWheelSide");
-                });
-
-            modelBuilder.Entity("CarRegistry.Domain.Objects.Technical", b =>
-                {
-                    b.HasOne("CarRegistry.Domain.Objects.CarType", "CarType")
-                        .WithMany()
-                        .HasForeignKey("CarTypeId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("CarRegistry.Domain.Objects.Color", "CarColor")
-                        .WithMany()
-                        .HasForeignKey("ColorId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("CarRegistry.Domain.Objects.FuelType", "FuelType")
-                        .WithMany()
-                        .HasForeignKey("FuelTypeId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("CarRegistry.Domain.Objects.DrivingWheelSide", "SteeringWheelSide")
-                        .WithMany()
-                        .HasForeignKey("SteeringWheelSideId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("CarColor");
-
-                    b.Navigation("CarType");
-
-                    b.Navigation("FuelType");
 
                     b.Navigation("SteeringWheelSide");
                 });

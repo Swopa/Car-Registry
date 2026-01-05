@@ -36,16 +36,29 @@ namespace CarRegistry.Infrastructure.Repositories
 
         public async Task<IReadOnlyList<Person>> GetAllAsync() 
         { 
-            return await _context.People.Include(p => p.Operations).AsNoTracking().ToListAsync();
+            return await _context.People
+            .Include(p => p.Operations)
+                .ThenInclude(op => op.Mark)
+            .Include(p => p.Operations)
+                .ThenInclude(op => op.Model)
+            .Include(p => p.Operations)
+                .ThenInclude(op => op.Color)
+            .Include(p => p.Operations)
+                .ThenInclude(op => op.CarType)
+            .Include(p => p.Operations)
+                .ThenInclude(op => op.FuelType)
+            .Include(p => p.Operations)
+                .ThenInclude(op => op.SteeringWheelSide)
+            .Include(p => p.Operations)
+                .ThenInclude(op => op.OperationType).AsNoTracking().ToListAsync();
         }
 
 
 
         public async Task<IReadOnlyList<Person>> GetAllAsync(int? id, string? name, string? lastName, string? personalNumber)
         {
-            var query = _context.People.Include(p => p.Operations)                  
-            .Include(p => p.Operations)
-            .ThenInclude(op => op.OperationType).AsQueryable();
+            var query = _context.People.AsNoTracking()
+            .AsQueryable();
 
             if (id.HasValue)
             {

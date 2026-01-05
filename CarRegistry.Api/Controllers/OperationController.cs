@@ -28,7 +28,7 @@ namespace CarRegistry.Api.Controllers
         [HttpGet]
         public async Task<ActionResult<IEnumerable<OperationDto>>> GetAllAsync([FromQuery] GetAllOperations query) 
         { 
-            var result = _mediator.Send(query);
+            var result = await _mediator.Send(query);
             return Ok(result);
         }
 

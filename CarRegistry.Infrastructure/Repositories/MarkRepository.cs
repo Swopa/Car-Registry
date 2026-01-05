@@ -2,11 +2,6 @@
 using CarRegistry.Domain.Objects;
 using CarRegistry.Infrastructure.Persistance;
 using Microsoft.EntityFrameworkCore;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace CarRegistry.Infrastructure.Repositories
 {
@@ -30,6 +25,11 @@ namespace CarRegistry.Infrastructure.Repositories
         {
             _context.Entry(mark).State = EntityState.Modified;
             await _context.SaveChangesAsync();
+        }
+
+        public async Task<Mark> GetByIdAsync(int id)
+        {
+            return await _context.Marks.FindAsync(id);
         }
 
         public async Task<Mark?> FindByNameAsync(string name)

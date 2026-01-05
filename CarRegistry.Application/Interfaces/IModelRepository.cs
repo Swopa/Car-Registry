@@ -12,5 +12,7 @@ namespace CarRegistry.Application.Interfaces
         Task<Model> AddAsync(Model model);
         Task UpdateModelAsync(Model model);
         Task<Model?> FindByNameAsync(string name);
+        Task<bool> IsUnique(string model, string mark);
+        Task<Model> GetByIdAsync(int id);
     }
 }

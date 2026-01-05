@@ -9,7 +9,6 @@ namespace CarRegistry.Application.Features.Operations.Commands
     {
         private readonly IOperationRepository _operationRepository;
         private readonly IPersonRepository _personRepository;
-        private readonly ITechnicalRepository _technicalRepository;
         private readonly IColorRepository _colorRepository;
         private readonly ICarTypeRepository _carTypeRepository;
         private readonly IFuelTypeRepository _fuelTypeRepository;
@@ -19,7 +18,6 @@ namespace CarRegistry.Application.Features.Operations.Commands
 
         public CreateOperationCommandHandler(IOperationRepository operationRepository,
         IPersonRepository personRepository,
-        ITechnicalRepository technicalRepository,
         IColorRepository colorRepository,
         ICarTypeRepository carTypeRepository,
         IFuelTypeRepository fuelTypeRepository,
@@ -29,7 +27,6 @@ namespace CarRegistry.Application.Features.Operations.Commands
         {
             _operationRepository = operationRepository;
             _personRepository = personRepository;
-            _technicalRepository = technicalRepository;
             _colorRepository = colorRepository;
             _carTypeRepository = carTypeRepository;
             _fuelTypeRepository = fuelTypeRepository;

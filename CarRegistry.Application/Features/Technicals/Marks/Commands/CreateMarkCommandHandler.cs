@@ -8,7 +8,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace CarRegistry.Application.Features.Technicals.Marks
+namespace CarRegistry.Application.Features.Technicals.Marks.Commands
 {
     public class CreateMarkCommandHandler : IRequestHandler<CreateMarkCommand>
     {

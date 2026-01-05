@@ -1,9 +1,8 @@
 ﻿using CarRegistry.Application.Dtos;
 using CarRegistry.Application.Features.Technicals.CarTypes.Commands;
 using CarRegistry.Application.Features.Technicals.Colors.Commands;
-using CarRegistry.Application.Features.Technicals.Marks;
-using CarRegistry.Application.Features.Technicals.Models;
-using CarRegistry.Application.Features.Technicals.Queries;
+using CarRegistry.Application.Features.Technicals.Marks.Commands;
+using CarRegistry.Application.Features.Technicals.Models.Commands;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 
@@ -18,13 +17,6 @@ namespace CarRegistry.Api.Controllers
         public TechnicalController(IMediator mediator)
         {
             _mediator = mediator;
-        }
-
-        [HttpGet]
-        public async Task<ActionResult<IEnumerable<TechnicalDto>>> GetAllTechnicals([FromQuery] GetAllTechnicalQuery query)
-        {
-            var result = await _mediator.Send(query);
-            return Ok(result);
         }
 
         [HttpPost("color")]
@@ -51,11 +43,31 @@ namespace CarRegistry.Api.Controllers
             return Ok();
         }
 
+        [HttpPut("CarType{id}")]
+        public async Task<IActionResult> UpdateCarType(int id, [FromBody] UpdateCarTypeCommand command)
+        {
+            command.SetId(id);
+
+            await _mediator.Send(command);
+
+            return NoContent();
+        }
+
         [HttpPost("Mark")]
         public async Task<IActionResult> AddMarkType([FromBody] CreateMarkCommand command)
         {
             await _mediator.Send(command);
             return Ok();
+        }
+
+        [HttpPut("Mark{id}")]
+        public async Task<IActionResult> UpdateMark(int id, [FromBody] UpdateMarkCommand command)
+        {
+            command.SetId(id);
+
+            await _mediator.Send(command);
+
+            return NoContent();
         }
 
         [HttpPost("Model")]
@@ -64,6 +76,17 @@ namespace CarRegistry.Api.Controllers
             await _mediator.Send(command);
             return Ok();
         }
+
+        [HttpPut("Model{id}")]
+        public async Task<IActionResult> UpdateModel(int id, [FromBody] UpdateModelCommand command)
+        {
+            command.SetId(id);
+
+            await _mediator.Send(command);
+
+            return NoContent();
+        }
+
 
     }
 }

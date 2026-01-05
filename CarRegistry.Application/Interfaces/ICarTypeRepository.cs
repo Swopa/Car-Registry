@@ -8,6 +8,7 @@ namespace CarRegistry.Application.Interfaces
         Task<IReadOnlyList<CarType>> GetAllAsync();
         Task<CarType?> FindByNameAsync(string name);
         Task UpdateCarTypeAsync(CarType carType);
+        Task<CarType> GetByIdAsync(int id);
 
         Task<CarType> FindOrCreateByNameAsync(string type);
     }

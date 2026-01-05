@@ -58,5 +58,10 @@ namespace CarRegistry.Infrastructure.Repositories
             _context.Entry(carType).State = EntityState.Modified;
             await _context.SaveChangesAsync();
         }
+
+        public async Task<CarType> GetByIdAsync(int id)
+        {
+            return await _context.CarTypes.FindAsync(id);
+        }
     }
 }
