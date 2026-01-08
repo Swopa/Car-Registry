@@ -2,10 +2,10 @@
 {
     public enum FuelTypes
     {
-        Petrol,
-        Diesel,
-        Gas,
-        Electricity,
-        Hybrid
+        Petrol = 1,
+        Diesel = 2,
+        Gas = 3,
+        Electricity = 4,
+        Hybrid = 5
     }
 }

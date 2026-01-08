@@ -2,6 +2,6 @@
 {
     public enum OperationTypes
     {
-        განბაჟება
+        განბაჟება = 1
     }
 }

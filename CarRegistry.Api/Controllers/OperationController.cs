@@ -18,18 +18,27 @@ namespace CarRegistry.Api.Controllers
             _mediator = mediator;
         }
 
+        [HttpGet]
+        public async Task<ActionResult<IEnumerable<OperationGetDto>>> GetByIdAsync([FromQuery] GetAllOperations query)
+        {
+            var result = await _mediator.Send(query);
+            return Ok(result);
+        }
+
+        [HttpGet("{id}")]
+        public async Task<ActionResult<OperationDto>> GetByIdAsync(int id)
+        {
+            var query = new GetOperationByIdQuery();
+            query.SetId(id);
+            var result = await _mediator.Send(query);
+            return Ok(result);
+        }
+
         [HttpPost]
         public async Task<IActionResult> CreateCommad([FromBody] CreateOperationCommand command) 
         { 
             var newOperationId = await _mediator.Send(command);
             return Ok(newOperationId);
-        }
-
-        [HttpGet]
-        public async Task<ActionResult<IEnumerable<OperationDto>>> GetAllAsync([FromQuery] GetAllOperations query) 
-        { 
-            var result = await _mediator.Send(query);
-            return Ok(result);
         }
 
         [HttpPatch("{id}")]
@@ -45,17 +54,21 @@ namespace CarRegistry.Api.Controllers
             return NoContent();
         }
 
-        [HttpPatch("delete")]
-        public async Task<IActionResult> DeleteCommand([FromBody] DeleteOperationCommand command)
+        [HttpPatch("delete{id}")]
+        public async Task<IActionResult> DeleteCommand(int id )
         {
-            var operationId = await _mediator.Send(command);
+            var command = new DeleteOperationCommand();
+            command.SetId(id);
+            await _mediator.Send(command);
             return NoContent();
         }
 
-        [HttpPatch("deactivate")]
-        public async Task<IActionResult> DeactivateCommand([FromBody] DeactivateOperationCommand command)
+        [HttpPatch("deactivate{id}")]
+        public async Task<IActionResult> DeactivateCommand(int id)
         {
-            var operationId = await _mediator.Send(command);
+            var command = new DeactivateOperationCommand();
+            command.SetId(id);
+            await _mediator.Send(command);
             return NoContent();
         }
     }

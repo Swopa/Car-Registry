@@ -32,6 +32,19 @@ namespace CarRegistry.Infrastructure.Repositories
             await _context.SaveChangesAsync();
         }
 
+        public async Task<IReadOnlyList<Model>> GetAllAsync()
+        {
+            return await _context.Models.AsNoTracking().ToListAsync();
+        }
+
+        public async Task DeleteAsync(int id)
+        {
+            var model = await _context.Models.FindAsync(id);
+            model.IsDeleted = true;
+            model.IsActive = false;
+            await _context.SaveChangesAsync();
+        }
+
         public async Task<Model?> FindByNameAsync(string name)
         {
             return await _context.Models
@@ -45,7 +58,7 @@ namespace CarRegistry.Infrastructure.Repositories
 
         public async Task<Model> GetByIdAsync(int id)
         {
-            return await _context.Models.FindAsync(id);
+            return await _context.Models.Include(o => o.Mark).FirstOrDefaultAsync(o => o.Id == id);
         }
     }
 }

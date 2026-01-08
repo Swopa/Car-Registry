@@ -10,5 +10,10 @@ namespace CarRegistry.Application.Features.Operations.Commands
     public class DeactivateOperationCommand : IRequest
     {
         public int Id { get; set; }
+
+        public void SetId(int id)
+        {
+            Id = id;
+        }
     }
 }

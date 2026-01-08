@@ -33,6 +33,14 @@ namespace CarRegistry.Infrastructure.Repositories
                 .FirstOrDefaultAsync(c => c.Type.ToLower() == name.ToLower());
         }
 
+        public async Task DeleteAsync(int id)
+        {
+            var carType = await _context.CarTypes.FindAsync(id);
+            carType.IsDeleted = true;
+            carType.IsActive = false;
+            await _context.SaveChangesAsync();
+        }
+
         public async Task<CarType> FindOrCreateByNameAsync(string type)
         {
             var existingCarType = await _context.CarTypes.FirstOrDefaultAsync(c => c.Type.ToLower() == type.ToLower());

@@ -32,6 +32,19 @@ namespace CarRegistry.Infrastructure.Repositories
             return await _context.Marks.FindAsync(id);
         }
 
+        public async Task<IReadOnlyList<Mark>> GetAllAsync()
+        {
+            return await _context.Marks.AsNoTracking().ToListAsync();
+        }
+
+        public async Task DeleteAsync(int id)
+        {
+            var mark = await _context.Marks.FindAsync(id);
+            mark.IsDeleted = true;
+            mark.IsActive = false;
+            await _context.SaveChangesAsync();
+        }
+
         public async Task<Mark?> FindByNameAsync(string name)
         {
             return await _context.Marks

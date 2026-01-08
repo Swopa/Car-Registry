@@ -2,7 +2,7 @@
 {
     public enum Side
     {
-        Left,
-        Right
+        Left = 1,
+        Right = 2
     }
 }

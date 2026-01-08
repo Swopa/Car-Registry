@@ -18,7 +18,7 @@ namespace CarRegistry.Application.Features.People.Queries
 
         public async Task<List<PersonDto>> Handle(GetAllPeopleQuery query, CancellationToken cancellation)
         {
-            var peopleFromDb = await _repository.GetAllAsync(query.id, query.name, query.lastName, query.personalNumber);
+            var peopleFromDb = await _repository.GetAllAsync(query.id, query.name, query.lastName, query.personalNumber, query.pageNumber, query.pageSize);
             var PersonDtos = _mapper.Map<List<PersonDto>>(peopleFromDb.ToList());
             return PersonDtos;
         }

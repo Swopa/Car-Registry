@@ -5,7 +5,7 @@ using MediatR;
 
 namespace CarRegistry.Application.Features.Operations.Queries
 {
-    public class GetAllOperationsHandler : IRequestHandler<GetAllOperations, List<OperationDto>>
+    public class GetAllOperationsHandler : IRequestHandler<GetAllOperations, List<OperationGetDto>>
     {
         private readonly IMapper _mapper;
         private readonly IOperationRepository _repository;
@@ -16,12 +16,12 @@ namespace CarRegistry.Application.Features.Operations.Queries
             _repository = repository;
         }
 
-        public async Task<List<OperationDto>> Handle(GetAllOperations query, CancellationToken cancellation) 
+        public async Task<List<OperationGetDto>> Handle(GetAllOperations query, CancellationToken cancellation) 
         {
             var OperationsFromDb = await _repository.GetAllAsync(query.vinCode, query.operationType, query.creationDate, query.releaseYear,
-                query.personId, query.personalNumber, query.personName, query.personLastName, query.mark, query.model, query.colorName, query.carType, query.fuelType, query.steeringWheelSide);
+                query.personId, query.personalNumber, query.personName, query.personLastName, query.mark, query.model, query.colorName, query.carType, query.fuelType, query.steeringWheelSide, query.PageNumber, query.PageSize);
 
-            var operationDtos = _mapper.Map<List<OperationDto>>(OperationsFromDb);
+            var operationDtos = _mapper.Map<List<OperationGetDto>>(OperationsFromDb);
             return operationDtos;
         }
     }

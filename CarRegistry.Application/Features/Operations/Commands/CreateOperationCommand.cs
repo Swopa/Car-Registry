@@ -15,12 +15,12 @@ namespace CarRegistry.Application.Features.Operations.Commands
         public DateTime BirthDate { get; set; }
 
 
-        public string Mark { get; set; }
-        public string Model { get; set; }
-        public string ColorName { get; set; } 
-        public string CarTypeName { get; set; } 
-        public string FuelTypeName { get; set; } 
-        public string SteeringWheelSideName { get; set; } 
+        public int MarkId { get; set; }
+        public int ModelId { get; set; }
+        public int ColorId { get; set; } 
+        public int CarTypeId { get; set; } 
+        public int FuelTypeId { get; set; } 
+        public int SteeringWheelSideId { get; set; } 
 
     }
 }

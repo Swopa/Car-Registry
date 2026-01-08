@@ -18,5 +18,7 @@ namespace CarRegistry.Application.Features.Operations.Queries
                 string? colorName,
                 string? carType,
                 string? fuelType,
-                string? steeringWheelSide) : IRequest<List<OperationDto>>;
+                string? steeringWheelSide,
+                int PageNumber = 1,
+                int PageSize = 10) : IRequest<List<OperationGetDto>>;
 }

@@ -31,6 +31,7 @@ namespace CarRegistry.Infrastructure.Repositories
         {
             var person = await _context.People.FindAsync(id);
             person.IsDeleted = true;
+            person.IsActive = false;
             await _context.SaveChangesAsync();
         }
 
@@ -55,7 +56,7 @@ namespace CarRegistry.Infrastructure.Repositories
 
 
 
-        public async Task<IReadOnlyList<Person>> GetAllAsync(int? id, string? name, string? lastName, string? personalNumber)
+        public async Task<IReadOnlyList<Person>> GetAllAsync(int? id, string? name, string? lastName, string? personalNumber, int pageNumber, int pageSize)
         {
             var query = _context.People.AsNoTracking()
             .AsQueryable();
@@ -80,7 +81,7 @@ namespace CarRegistry.Infrastructure.Repositories
                 query = query.Where(p => p.PersonalNumber == personalNumber);
             }
 
-            return await query.ToListAsync();
+            return await query.OrderByDescending(o => o.Id).Skip((pageNumber - 1) * pageSize).Take(pageSize).ToListAsync();
         }
 
         public async Task<Person> GetByIdAsync(int id)

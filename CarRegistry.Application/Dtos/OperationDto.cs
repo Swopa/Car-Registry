@@ -8,17 +8,17 @@ namespace CarRegistry.Application.Dtos
         public string VinCode { get; set; }
         public DateOnly ReleaseYear { get; set; }
         public DateTime CreationYear { get; set; }
-        public string OperationType { get; set; }
+        public int OperationTypeId { get; set; }
 
         
         public PersonDto Person { get; set; }
 
-        public string Mark { get; set; }
-        public string Model { get; set; }
-        public string Color { get; set; }
-        public string CarType { get; set; }
-        public string FuelType { get; set; }
-        public string SteeringWheelSide { get; set; }
+        public int MarkId { get; set; }
+        public int ModelId { get; set; }
+        public int ColorId { get; set; }
+        public int CarTypeId { get; set; }
+        public int FuelTypeId { get; set; }
+        public int SteeringWheelSideId { get; set; }
 
     }
 }

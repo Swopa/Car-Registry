@@ -2,6 +2,7 @@
 using CarRegistry.Application.Interfaces;
 using CarRegistry.Application.Validators.Shared;
 using FluentValidation;
+using System.Xml.Linq;
 
 namespace CarRegistry.Application.Validators.Operations
 {
@@ -9,11 +10,20 @@ namespace CarRegistry.Application.Validators.Operations
     {
         private readonly IOperationRepository _operationRepository;
         private readonly IPersonRepository _personRepository;
-        public CreateOperationValidator(IOperationRepository operationRepository, IPersonRepository personRepository)
+        private readonly IColorRepository _colorRepository;
+        private readonly ICarTypeRepository _carTypeRepository;
+        private readonly IMarkRepository _markRepository;
+        private readonly IModelRepository _modelRepository;
+        public CreateOperationValidator(IOperationRepository operationRepository, IPersonRepository personRepository, 
+            IColorRepository colorRepository, ICarTypeRepository carTypeRepository, IMarkRepository markRepository, IModelRepository modelRepository)
         {
 
             _operationRepository = operationRepository;
             _personRepository = personRepository;
+            _colorRepository = colorRepository;
+            _carTypeRepository = carTypeRepository;
+            _markRepository = markRepository;
+            _modelRepository = modelRepository;
 
 
             RuleFor(command => command)
@@ -51,22 +61,25 @@ namespace CarRegistry.Application.Validators.Operations
                 .NotEmpty().WithMessage("date of birth should be provided")
                 .Must(Constraints.CheckAge).WithMessage("Should be adult");
 
-            RuleFor(x => x.ColorName)
-                .NotEmpty().WithMessage("Color should be provided");
+            RuleFor(x => x.ColorId)
+                .NotEmpty().WithMessage("Provide Color")
+                .MustAsync(ColorExists).WithMessage("Provided color does not exist in database. please first insert the color.");
 
-            RuleFor(x => x.CarTypeName)
-                .NotEmpty().WithMessage("Car type should be provided");
+            RuleFor(x => x.CarTypeId)
+                .NotEmpty().WithMessage("Provide CarType")
+                .MustAsync(CarTypeExists).WithMessage("Provided car type does not exist in database. please first insert the car type.");
 
-            RuleFor(x => x.FuelTypeName)
-                .NotEmpty().WithMessage("Fuel type should be provided");
+            RuleFor(x => x.MarkId)
+                .NotEmpty().WithMessage("Provide Mark")
+                .MustAsync(MarkExists).WithMessage("Provided mark does not exist in database. please first insert the mark.");
 
-            RuleFor(x => x.Mark)
-                .NotEmpty().WithMessage("Fuel type should be provided");
+            RuleFor(x => x.ModelId)
+                .NotEmpty().WithMessage("Provide Model")
+                .MustAsync(ModelExists).WithMessage("Provided model does not exist in database. please first insert the model.");
 
-            RuleFor(x => x.Model)
-                .NotEmpty().WithMessage("Fuel type should be provided");
-
-            RuleFor(x => x.SteeringWheelSideName);
+            RuleFor(x => x.ModelId)
+                .MustAsync(async (command, modelId, cancellationToken) => await ModelMarkMatch(modelId, command.MarkId, cancellationToken))
+                 .WithMessage("The selected model does not belong to the selected mark.");
         }
 
         private async Task<bool> BeUniqueOperation(CreateOperationCommand command, CancellationToken cancellationToken)
@@ -86,6 +99,54 @@ namespace CarRegistry.Application.Validators.Operations
 
             
             return !operationExists;
+        }
+
+        private async Task<bool> ColorExists(int id, CancellationToken cancellationToken) 
+        {
+            var color = await _colorRepository.GetByIdAsync(id);
+            if (color == null)
+            {
+                return false;
+            }
+            return true;
+        }
+
+        private async Task<bool> CarTypeExists(int id, CancellationToken cancellationToken)
+        {
+            var carType = await _carTypeRepository.GetByIdAsync(id);
+            if (carType == null)
+            {
+                return false;
+            }
+            return true;
+        }
+
+        private async Task<bool> MarkExists(int id, CancellationToken cancellationToken)
+        {
+            var mark = await _markRepository.GetByIdAsync(id);
+            if (mark == null)
+            {
+                return false;
+            }
+            return true;
+        }
+
+        private async Task<bool> ModelExists(int id, CancellationToken cancellationToken)
+        {
+            var model = await _modelRepository.GetByIdAsync(id);
+            if (model == null)
+            {
+                return false;
+            }
+            return true;
+        }
+
+        private async Task<bool> ModelMarkMatch(int modelId, int markId, CancellationToken cancellationToken)
+        {
+            var model = await _modelRepository.GetByIdAsync(modelId);
+            if (model == null) return false; 
+
+            return model.MarkId == markId;
         }
     }
 }

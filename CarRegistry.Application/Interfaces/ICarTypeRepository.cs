@@ -11,5 +11,6 @@ namespace CarRegistry.Application.Interfaces
         Task<CarType> GetByIdAsync(int id);
 
         Task<CarType> FindOrCreateByNameAsync(string type);
+        Task DeleteAsync(int id);
     }
 }

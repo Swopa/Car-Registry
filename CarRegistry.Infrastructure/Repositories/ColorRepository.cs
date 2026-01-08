@@ -30,6 +30,13 @@ namespace CarRegistry.Infrastructure.Repositories
             return await _context.Colors
                 .FirstOrDefaultAsync(c => c.Type.ToLower() == name.ToLower());
         }
+        public async Task DeleteAsync(int id)
+        {
+            var color = await _context.Colors.FindAsync(id);
+            color.IsDeleted = true;
+            color.IsActive = false;
+            await _context.SaveChangesAsync();
+        }
 
         public async Task<Color> GetByIdAsync(int id)
         {

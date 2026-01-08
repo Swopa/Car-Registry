@@ -22,6 +22,47 @@ namespace CarRegistry.Infrastructure.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("CarRegistry.Domain.Objects.AuditLog", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Action")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("ChangedColumns")
+                        .HasColumnType("text");
+
+                    b.Property<string>("EntityId")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("EntityName")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("ModifiedBy")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("NewValues")
+                        .HasColumnType("jsonb");
+
+                    b.Property<string>("OldValues")
+                        .HasColumnType("jsonb");
+
+                    b.Property<DateTime>("Timestamp")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Logs", (string)null);
+                });
+
             modelBuilder.Entity("CarRegistry.Domain.Objects.CarType", b =>
                 {
                     b.Property<int>("Id")
@@ -84,12 +125,12 @@ namespace CarRegistry.Infrastructure.Migrations
                     b.HasData(
                         new
                         {
-                            Id = 0,
+                            Id = 1,
                             Type = "Left"
                         },
                         new
                         {
-                            Id = 1,
+                            Id = 2,
                             Type = "Right"
                         });
                 });
@@ -110,27 +151,27 @@ namespace CarRegistry.Infrastructure.Migrations
                     b.HasData(
                         new
                         {
-                            Id = 0,
+                            Id = 1,
                             Type = "Petrol"
                         },
                         new
                         {
-                            Id = 1,
+                            Id = 2,
                             Type = "Diesel"
                         },
                         new
                         {
-                            Id = 2,
+                            Id = 3,
                             Type = "Gas"
                         },
                         new
                         {
-                            Id = 3,
+                            Id = 4,
                             Type = "Electricity"
                         },
                         new
                         {
-                            Id = 4,
+                            Id = 5,
                             Type = "Hybrid"
                         });
                 });
@@ -271,7 +312,7 @@ namespace CarRegistry.Infrastructure.Migrations
                     b.HasData(
                         new
                         {
-                            Id = 0,
+                            Id = 1,
                             OperationName = "განბაჟება"
                         });
                 });

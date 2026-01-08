@@ -1,4 +1,5 @@
 ﻿using CarRegistry.Application.Dtos;
+using CarRegistry.Application.Features.Operations.Queries;
 using CarRegistry.Application.Features.People.Commands;
 using CarRegistry.Application.Features.People.Queries;
 using MediatR;
@@ -24,6 +25,15 @@ namespace CarRegistry.Api.Controllers
             return Ok(result);
         }
 
+        [HttpGet("{id}")]
+        public async Task<ActionResult<PersonDto>> GetByIdAsync(int id)
+        {
+            var query = new GetPersonByIdQuery();
+            query.SetId(id);
+            var result = await _mediator.Send(query);
+            return Ok(result);
+        }
+
         [HttpPost]
         public async Task<IActionResult> CreateCommand([FromBody] CreatePersonCommand command)
         {
@@ -32,9 +42,11 @@ namespace CarRegistry.Api.Controllers
         }
 
         [HttpPatch("delete")]
-        public async Task<IActionResult> DeleteCommand([FromBody] DeletePersonCommand command)
+        public async Task<IActionResult> DeleteCommand(int id)
         {
-            var personId = await _mediator.Send(command);
+            var command = new DeletePersonCommand();
+            command.SetId(id);
+            await _mediator.Send(command);
             return NoContent();
         }
 

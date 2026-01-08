@@ -213,8 +213,8 @@ namespace CarRegistry.Infrastructure.Migrations
                 columns: new[] { "Id", "Type" },
                 values: new object[,]
                 {
-                    { 0, "Left" },
-                    { 1, "Right" }
+                    { 1, "Left" },
+                    { 2, "Right" }
                 });
 
             migrationBuilder.InsertData(
@@ -222,17 +222,17 @@ namespace CarRegistry.Infrastructure.Migrations
                 columns: new[] { "Id", "Type" },
                 values: new object[,]
                 {
-                    { 0, "Petrol" },
-                    { 1, "Diesel" },
-                    { 2, "Gas" },
-                    { 3, "Electricity" },
-                    { 4, "Hybrid" }
+                    { 1, "Petrol" },
+                    { 2, "Diesel" },
+                    { 3, "Gas" },
+                    { 4, "Electricity" },
+                    { 5, "Hybrid" }
                 });
 
             migrationBuilder.InsertData(
                 table: "OperationTypes",
                 columns: new[] { "Id", "OperationName" },
-                values: new object[] { 0, "განბაჟება" });
+                values: new object[] { 1, "განბაჟება" });
 
             migrationBuilder.CreateIndex(
                 name: "IX_Models_MarkId",

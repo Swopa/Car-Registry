@@ -12,7 +12,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace CarRegistry.Infrastructure.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20260105095901_InitialCreate")]
+    [Migration("20260106063031_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />
@@ -87,12 +87,12 @@ namespace CarRegistry.Infrastructure.Migrations
                     b.HasData(
                         new
                         {
-                            Id = 0,
+                            Id = 1,
                             Type = "Left"
                         },
                         new
                         {
-                            Id = 1,
+                            Id = 2,
                             Type = "Right"
                         });
                 });
@@ -113,27 +113,27 @@ namespace CarRegistry.Infrastructure.Migrations
                     b.HasData(
                         new
                         {
-                            Id = 0,
+                            Id = 1,
                             Type = "Petrol"
                         },
                         new
                         {
-                            Id = 1,
+                            Id = 2,
                             Type = "Diesel"
                         },
                         new
                         {
-                            Id = 2,
+                            Id = 3,
                             Type = "Gas"
                         },
                         new
                         {
-                            Id = 3,
+                            Id = 4,
                             Type = "Electricity"
                         },
                         new
                         {
-                            Id = 4,
+                            Id = 5,
                             Type = "Hybrid"
                         });
                 });
@@ -274,7 +274,7 @@ namespace CarRegistry.Infrastructure.Migrations
                     b.HasData(
                         new
                         {
-                            Id = 0,
+                            Id = 1,
                             OperationName = "განბაჟება"
                         });
                 });

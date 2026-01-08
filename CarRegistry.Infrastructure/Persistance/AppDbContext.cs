@@ -1,6 +1,7 @@
 ﻿using CarRegistry.Domain.Enums;
 using CarRegistry.Domain.Objects;
 using Microsoft.EntityFrameworkCore;
+using System.Xml;
 
 namespace CarRegistry.Infrastructure.Persistance
 {
@@ -11,6 +12,7 @@ namespace CarRegistry.Infrastructure.Persistance
             
         }
 
+        public DbSet<AuditLog> AuditLogs { get; set; }
         public DbSet<Person> People { get; set; }
         public DbSet<CarType> CarTypes { get; set; }
         public DbSet<Color> Colors { get; set; }
@@ -20,6 +22,79 @@ namespace CarRegistry.Infrastructure.Persistance
         public DbSet<OperationType> OperationTypes { get; set; }
         public DbSet<Mark> Marks { get; set; }
         public DbSet<Model> Models { get; set; }
+
+
+        public override async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
+        {
+            var auditEntries = OnBeforeSaveChanges();
+            var result = await base.SaveChangesAsync(cancellationToken);
+            await OnAfterSaveChanges(auditEntries);
+            return result;
+        }
+
+        private List<AuditEntry> OnBeforeSaveChanges()
+        {
+            ChangeTracker.DetectChanges();
+            var auditEntries = new List<AuditEntry>();
+            foreach (var entry in ChangeTracker.Entries())
+            {
+                if (!(entry.Entity is Person || entry.Entity is Operation))
+                    continue;
+
+                if (entry.Entity is AuditLog || entry.State == EntityState.Detached || entry.State == EntityState.Unchanged || entry.State == EntityState.Added)
+                {
+                    continue;
+                }
+
+                var auditEntry = new AuditEntry(entry) 
+                { 
+                    EntityName = entry.Entity.GetType().Name,
+                    Action = entry.State ==  EntityState.Deleted ? "Delete" : "Update",
+                    ModifiedBy = "System"
+                };
+                auditEntries.Add(auditEntry);
+
+                foreach (var property in entry.Properties) 
+                { 
+                    string propertyName = property.Metadata.Name;
+                    if (property.Metadata.IsPrimaryKey()) 
+                    {
+                        auditEntry.KeyValues[propertyName] = property.CurrentValue;
+                        continue;
+                    }
+
+                    switch (entry.State)
+                    {
+                        case EntityState.Deleted:
+                            auditEntry.OldValues[propertyName] = property.OriginalValue; 
+                            break;
+                        case EntityState.Modified:
+                            if (property.IsModified) 
+                            { 
+                                auditEntry.ChangedColumns.Add(propertyName);
+                                auditEntry.OldValues[propertyName] = property.OriginalValue;
+                                auditEntry.NewValues[propertyName] = property.CurrentValue;
+                            }
+                            break;
+                    }
+                }
+
+               
+            }
+            return auditEntries;
+        }
+
+        private Task OnAfterSaveChanges(List<AuditEntry> auditEntries)
+        { 
+            if(auditEntries == null || auditEntries.Count == 0)
+                return Task.CompletedTask;
+
+            foreach (var auditEntry in auditEntries)
+            {
+                AuditLogs.Add(auditEntry.ToAuditLog());
+            }
+            return base.SaveChangesAsync();
+        }
 
         protected override void OnModelCreating (ModelBuilder modelBuilder) 
         {
@@ -182,6 +257,13 @@ namespace CarRegistry.Infrastructure.Persistance
                 entity.HasQueryFilter(m => !m.IsDeleted);
 
                 entity.HasOne(m => m.Mark).WithMany().HasForeignKey(m => m.MarkId).OnDelete(DeleteBehavior.Restrict);
+            });
+
+            modelBuilder.Entity<AuditLog>(entity => {
+                entity.ToTable("Logs");
+                entity.HasKey(l => l.Id);
+                entity.Property(e => e.OldValues).HasColumnType("jsonb");
+                entity.Property(e => e.NewValues).HasColumnType("jsonb");
             });
         }
     }

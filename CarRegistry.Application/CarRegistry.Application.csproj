@@ -30,9 +30,4 @@
 		<ProjectReference Include="..\CarRegistry.Domain\CarRegistry.Domain.csproj" />
 	</ItemGroup>
 
-	<ItemGroup>
-	  <Folder Include="Features\Technicals\CarTypes\Queries\" />
-	  <Folder Include="Features\Technicals\Colors\Queries\" />
-	</ItemGroup>
-
 </Project>

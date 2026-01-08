@@ -8,31 +8,11 @@ namespace CarRegistry.Application.Features.Operations.Commands
     public class UpdateOperationCommandHandler : IRequestHandler<UpdateOperationCommand>
     {
         private readonly IOperationRepository _operationRepository;
-        private readonly IColorRepository _colorRepository;
-        private readonly ICarTypeRepository _carTypeRepository;
-        private readonly IPersonRepository _personRepository;
-        private readonly IFuelTypeRepository _fuelTypeRepository;
-        private readonly IDrivingWheelSideRepository _drivingWheelSideRepository;
-        private readonly IMarkRepository _markRepository;
-        private readonly IModelRepository _modelRepository;
+       
 
-        public UpdateOperationCommandHandler(IOperationRepository operationRepository, 
-            IColorRepository colorRepository, 
-            ICarTypeRepository carTypeRepository,
-            IPersonRepository personRepository,
-            IFuelTypeRepository fuelTypeRepository,
-            IDrivingWheelSideRepository drivingWheelSideRepository,
-            IMarkRepository markRepository,
-            IModelRepository modelRepository)
+        public UpdateOperationCommandHandler(IOperationRepository operationRepository)
         {
-            _carTypeRepository = carTypeRepository;
-            _personRepository = personRepository;
-            _colorRepository = colorRepository;
             _operationRepository = operationRepository;
-            _fuelTypeRepository = fuelTypeRepository;
-            _drivingWheelSideRepository = drivingWheelSideRepository;
-            _markRepository = markRepository;
-            _modelRepository = modelRepository;
         }
 
 
@@ -56,16 +36,10 @@ namespace CarRegistry.Application.Features.Operations.Commands
                 operation.ReleaseYear = dto.ReleaseYear.Value;
             }
 
-            if (dto.OperationTypeName is not null) 
+            if (dto.OperationTypeId.HasValue && dto.OperationTypeId != 0) 
             {
-                if (Enum.TryParse<OperationTypes>(dto.OperationTypeName, ignoreCase: true, out var operationTypeEnum))
-                {
-                    operation.OperationTypeId = operationTypeEnum;
-                }
-                else
-                {
-                    throw new Exception("0");
-                }
+                operation.OperationTypeId = (OperationTypes)dto.OperationTypeId.Value;
+                
             }
 
             if (dto.PersonName is not null) 
@@ -81,49 +55,32 @@ namespace CarRegistry.Application.Features.Operations.Commands
                 operation.Person.PersonalNumber = dto.PersonalNumber;
             }
 
-            if (dto.Color is not null) 
+            if (dto.ColorId.HasValue) 
             { 
-                var newColor = await _colorRepository.FindOrCreateByNameAsync(dto.Color);
-                operation.ColorId = newColor.Id;
+                operation.ColorId = dto.ColorId.Value;
             }
-            if (dto.CarType is not null) 
+            if (dto.CarTypeId.HasValue) 
             {
-                var newCarType = await _carTypeRepository.FindOrCreateByNameAsync(dto.CarType);
-                operation.CarTypeId = newCarType.Id;
+                operation.CarTypeId = dto.CarTypeId.Value;
             }
-            if (dto.FuelType is not null) 
+            if (dto.FuelTypeId.HasValue) 
             { 
-                var fuelType = await _fuelTypeRepository.FindByNameAsync(dto.FuelType);
-
-                if (fuelType == null) 
-                {
-                    throw new Exception("1");
-                }
-
-                operation.FuelTypeId = fuelType.Id;
+                operation.FuelTypeId = (FuelTypes)dto.FuelTypeId.Value;
             }
-            if (dto.SteeringWheelSide is not null) 
+            if (dto.SteeringWheelSideId.HasValue) 
             {
-                var wheelSide = await _drivingWheelSideRepository.FindByNameAsync(dto.SteeringWheelSide);
-
-                if (wheelSide == null) 
-                {
-                    throw new Exception("2");
-                }
-                operation.SteeringWheelSideId = wheelSide.Id;
+                operation.SteeringWheelSideId = (Side)dto.SteeringWheelSideId.Value;
             }
 
 
-            if (dto.Mark is not null) 
+            if (dto.MarkId.HasValue) 
             {
-                var mark = await _markRepository.FindByNameAsync(dto.Mark);
-                operation.MarkId = mark.Id;
+                operation.MarkId = dto.MarkId.Value;
             }
             
-            if (dto.Model is not null) 
+            if (dto.ModelId.HasValue) 
             { 
-                var model = await _modelRepository.FindByNameAsync(dto.Model);
-                operation.ModelId = model.Id;
+                operation.ModelId = dto.ModelId.Value;
             }
 
             await _operationRepository.UpdateAsync(operation);

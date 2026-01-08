@@ -23,7 +23,9 @@ namespace CarRegistry.Application.Interfaces
                 string? colorName,
                 string? carType,
                 string? fuelType,
-                string? steeringWheelSide
+                string? steeringWheelSide,
+                int pageNumber,
+                int pageSize
             );
 
         Task<Operation> GetByIdAsync(int id);

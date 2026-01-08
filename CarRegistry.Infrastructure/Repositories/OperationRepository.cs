@@ -38,7 +38,9 @@ namespace CarRegistry.Infrastructure.Repositories
                 string? colorName,
                 string? carType,
                 string? fuelType,
-                string? steeringWheelSide)
+                string? steeringWheelSide,
+                int pageNumber,
+                int pageSize)
         {
             var query = _context.Operations
                 .Include(o => o.OperationType)
@@ -62,14 +64,10 @@ namespace CarRegistry.Infrastructure.Repositories
             }
             if (creationDate.HasValue)
             {
-                // 1. Create the 'Unspecified' DateTime
                 DateTime startOfDayUnspecified = creationDate.Value.ToDateTime(TimeOnly.MinValue);
-
-                // 2. **CRITICAL FIX:** Convert to UTC
                 DateTime startOfDayUtc = startOfDayUnspecified.ToUniversalTime();
                 DateTime startOfNextDayUtc = startOfDayUtc.AddDays(1);
 
-                // 3. Use the UTC variables in the query
                 query = query.Where(o => o.CreationYear >= startOfDayUtc && o.CreationYear < startOfNextDayUtc);
             }
             if (releaseYear.HasValue) 
@@ -121,14 +119,14 @@ namespace CarRegistry.Infrastructure.Repositories
             {
                 query = query.Where(o => o.SteeringWheelSide.Type == steeringWheelSide);
             }
-            
 
-            return await query.ToListAsync();
+            var result = await query.OrderByDescending(o => o.Id).Skip((pageNumber - 1) * pageSize).Take(pageSize).ToListAsync();
+            return result;
         }
 
         public async Task<Operation> GetByIdAsync(int id) 
         {
-            return await _context.Operations.FindAsync(id);
+            return await _context.Operations.Include(o => o.Person).FirstOrDefaultAsync(o => o.Id == id);
         }
 
         public async Task UpdateAsync(Operation operation) 
@@ -149,6 +147,7 @@ namespace CarRegistry.Infrastructure.Repositories
         {
             var operation = await _context.Operations.FindAsync(id);
             operation.IsDeleted = true;
+            operation.IsActive = false;
             await _context.SaveChangesAsync();
         }
 

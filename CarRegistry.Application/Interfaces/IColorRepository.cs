@@ -10,5 +10,7 @@ namespace CarRegistry.Application.Interfaces
         Task<Color> GetByIdAsync(int id);
         Task UpdateColorAsync(Color color);
         Task<Color> FindOrCreateByNameAsync(string name);
+        Task DeleteAsync(int id);
+
     }
 }
